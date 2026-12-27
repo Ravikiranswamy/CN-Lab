@@ -1,6 +1,6 @@
 # Computer Networks Lab (CN-Lab)
 
-All 8 Computer Networks lab programs in simple, Ubuntu-compatible C++ (11 source files total).
+All 8 Computer Networks lab programs in simple, Ubuntu-compatible C++ (11 source files total), plus 2 NS2 simulation programs (4 files total).
 
 ## Programs Index
 
@@ -14,6 +14,13 @@ All 8 Computer Networks lab programs in simple, Ubuntu-compatible C++ (11 source
 | 6 | RSA Algorithm – Encryption and Decryption | [06-RSA/program6.cpp](06-RSA/program6.cpp) | Choose keys (`p=3, q=11, n=33, e=3, d=7`) -> Encrypt -> Decrypt |
 | 7 | Congestion Control – Leaky Bucket & Token Bucket | [07-Leaky-and-Token-Bucket/leaky.cpp](07-Leaky-and-Token-Bucket/leaky.cpp), [07-Leaky-and-Token-Bucket/token.cpp](07-Leaky-and-Token-Bucket/token.cpp) | Leaky: fixed output rate; Token: tokens generated at fixed rate |
 | 8 | Random Early Detection (RED) | [08-RED-Congestion-Control/program8.cpp](08-RED-Congestion-Control/program8.cpp) | Below min -> Accept; Between -> Random accept/drop; At/above max -> Drop |
+
+## NS2 Simulation Programs Index
+
+| No. | Simulation Name | Files | What AWK Counts |
+| --- | --- | --- | --- |
+| 1 | Three-node Point-to-Point Network | [09-NS2-Simulations/prog1.tcl](09-NS2-Simulations/prog1.tcl), [09-NS2-Simulations/drop.awk](09-NS2-Simulations/drop.awk) | Total dropped packets |
+| 2 | Ping Transmission over a Six-node Network | [09-NS2-Simulations/prog2.tcl](09-NS2-Simulations/prog2.tcl), [09-NS2-Simulations/pingdrop.awk](09-NS2-Simulations/pingdrop.awk) | Dropped ping packets only |
 
 ---
 
@@ -114,3 +121,25 @@ g++ program8.cpp -o program8
 3
 7
 ```
+
+---
+
+## NS2 Simulation Run Instructions
+
+All four NS2 files are kept together in `09-NS2-Simulations/`.
+
+### Simulation 1: Three-node Point-to-Point Network
+```bash
+cd 09-NS2-Simulations
+ns prog1.tcl
+awk -f drop.awk prog1.tr
+```
+
+### Simulation 2: Ping Transmission over a Six-node Network
+```bash
+cd 09-NS2-Simulations
+ns prog2.tcl
+awk -f pingdrop.awk prog2.tr
+```
+
+> Note: Both programs use UDP + CBR and open NAM automatically. The AWK scripts assume the traditional NS2 trace format; if the ping-drop count is unexpectedly zero, check `head prog2.tr`.
